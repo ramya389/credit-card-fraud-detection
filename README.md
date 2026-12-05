@@ -55,6 +55,7 @@ A Streamlit app lets you upload transactions in the same format as `creditcard.c
 
 ## Project structure
 
+```
 fraud-detection/
 ├── app.py                      # Streamlit demo
 ├── train.py                    # SQL load, training, evaluation, threshold tuning
@@ -71,6 +72,7 @@ fraud-detection/
     ├── feature_importance.png  # top features of the best model
     ├── results.json            # all test-set metrics
     └── eda_*.csv               # SQL analysis outputs
+```
 
 ## How to run
 
