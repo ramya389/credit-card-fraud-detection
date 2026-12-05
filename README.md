@@ -45,14 +45,6 @@ Test set: 56,962 transactions, of which 98 are fraud.
 
 Tuning the threshold trades precision for recall. Lowering it catches more fraud (recall rises from 0.84 to 0.89) at the cost of more false alarms. The right setting depends on the real cost of a missed fraud versus a declined legitimate transaction.
 
-### Precision-Recall curves
-
-![Precision-Recall curves](reports/pr_curves.png)
-
-### Feature importance (XGBoost)
-
-![Feature importance](reports/feature_importance.png)
-
 `V14`, `V10` and `V4` are the most influential features. Because the features are PCA-anonymized, they cannot be interpreted in business terms.
 
 ## Demo app
@@ -63,20 +55,22 @@ A Streamlit app lets you upload transactions in the same format as `creditcard.c
 
 ## Project structure
 
-```
 fraud-detection/
-├── app.py                 # Streamlit demo
-├── train.py               # SQL load, training, evaluation, threshold tuning
+├── app.py                      # Streamlit demo
+├── train.py                    # SQL load, training, evaluation, threshold tuning
 ├── requirements.txt
 ├── sql/
-│   ├── schema.sql         # table definition
-│   └── analysis.sql       # EDA and data-loading queries
+│   ├── schema.sql              # table definition
+│   └── analysis.sql            # EDA and data-loading queries
 ├── src/
-│   ├── db.py              # SQLite helpers
-│   ├── features.py        # feature engineering
-│   └── make_sample_data.py  # synthetic data for pipeline testing only
-└── reports/               # metrics, charts, SQL EDA outputs
-```
+│   ├── db.py                   # SQLite helpers
+│   ├── features.py             # feature engineering
+│   └── make_sample_data.py     # synthetic data for pipeline testing only
+└── reports/
+    ├── pr_curves.png           # precision-recall curves (test set)
+    ├── feature_importance.png  # top features of the best model
+    ├── results.json            # all test-set metrics
+    └── eda_*.csv               # SQL analysis outputs
 
 ## How to run
 
